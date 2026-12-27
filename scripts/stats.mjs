@@ -79,7 +79,6 @@ let i = sorted.length - 1;
 if (i >= 0 && sorted[i][1] === 0) i--;
 for (; i >= 0 && sorted[i][1] > 0; i--) current++;
 
-const activeDays = sorted.filter(([d, n]) => n > 0 && d.startsWith(String(now.getUTCFullYear()))).length;
 const langs = new Map();
 for (const r of user.repositories.nodes) {
   for (const e of r.languages.edges) {
@@ -89,67 +88,80 @@ for (const r of user.repositories.nodes) {
   }
 }
 const langTotal = [...langs.values()].reduce((s, l) => s + l.size, 0) || 1;
-const top = [...langs.entries()].sort((a, b) => b[1].size - a[1].size).slice(0, 8);
+const top = [...langs.entries()].sort((a, b) => b[1].size - a[1].size).slice(0, 6);
 
-const THEMES = {
-  dark: { bg: '#08142b', border: '#1d3a63', title: '#e6edf3', text: '#c9d1d9', muted: '#8b949e', accent: '#5fe3f5' },
-  light: { bg: '#ffffff', border: '#d0d7de', title: '#1f2328', text: '#1f2328', muted: '#59636e', accent: '#0e7490' },
-};
 const FONT = `font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif"`;
-const esc = (s) => String(s).replace(/[<>&"]/g, (c) => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;' })[c]);
+const esc = (v) => String(v).replace(/[<>&"]/g, (c) => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;' })[c]);
 const fmt = (n) => n.toLocaleString('en-US');
+const text = (x, y, size, fill, v, extra = '') => `<text x="${x}" y="${y}" font-size="${size}" fill="${fill}" ${extra}>${esc(v)}</text>`;
 
-function statsCard(t) {
-  const rows = [
-    ['Total contributions', fmt(totalContributions)],
-    [`Commits in ${now.getUTCFullYear()}`, fmt(commitsThisYear)],
-    [`Contributions in ${now.getUTCFullYear()}`, fmt(contributionsThisYear)],
-    ['Repositories', fmt(user.publicRepos.totalCount + Number(process.env.PRIVATE_REPOS || 0))],
-    ['Current streak', `${fmt(current)} day${current === 1 ? '' : 's'}`],
-    ['Longest streak', `${fmt(longest)} day${longest === 1 ? '' : 's'}`],
-    [`Active days in ${now.getUTCFullYear()}`, fmt(activeDays)],
-    ['On GitHub since', String(new Date(user.createdAt).getUTCFullYear())],
-  ];
-  const cells = rows.map(([k, v], n) => {
-    const x = n % 2 ? 262 : 24;
-    const y = 76 + Math.floor(n / 2) * 30;
-    return `<text x="${x}" y="${y}" fill="${t.muted}" font-size="13">${esc(k)}</text><text x="${x + 214}" y="${y}" fill="${t.text}" font-size="13" font-weight="600" text-anchor="end">${esc(v)}</text>`;
-  }).join('');
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="500" height="194" viewBox="0 0 500 194" ${FONT}>
-<rect x="0.5" y="0.5" width="499" height="193" rx="8" fill="${t.bg}" stroke="${t.border}"/>
-<text x="24" y="38" fill="${t.title}" font-size="17" font-weight="600">GitHub activity</text>
-<rect x="24" y="48" width="28" height="2" fill="${t.accent}"/>
-${cells}
+function banner() {
+  const recent = sorted.slice(-364).map(([, n]) => n);
+  const weeks = Array.from({ length: 52 }, (_, w) => recent.slice(w * 7, w * 7 + 7).reduce((a, b) => a + b, 0));
+  const max = Math.max(...weeks, 1);
+  const [cx, cy, k] = [890, 262, 0.44];
+  const at = (r, a, h) => `${(cx + r * Math.cos(a)).toFixed(1)},${(cy + r * k * Math.sin(a) - h).toFixed(1)}`;
+  const oval = (r, attrs) => `<ellipse cx="${cx}" cy="${cy}" rx="${r}" ry="${(r * k).toFixed(1)}" ${attrs}/>`;
+  const blades = weeks
+    .map((n, w) => ({ n, w, a: (2 * Math.PI * w) / 52 - Math.PI / 2 }))
+    .sort((p, q) => Math.sin(p.a) - Math.sin(q.a))
+    .map(({ n, w, a }) => {
+      const h = 12 + 128 * Math.sqrt(n / max);
+      return `<g class="b" style="animation-delay:${(w * 0.03).toFixed(2)}s"><path d="M${at(140, a, h)} L${at(222, a, h)} L${at(222, a, 0)} L${at(140, a, 0)}Z" fill="#0a1a33" stroke="#44688f"/><path d="M${at(140, a, h)} L${at(222, a, h)}" stroke="${n ? '#d7e8fb' : '#4d6a8c'}" stroke-width="3" stroke-linecap="round"/>${n ? `<path class="l" style="animation-delay:${((6 * w) / 52 - 6).toFixed(2)}s" d="M${at(222, a, h - 5)} L${at(222, a, h * 0.35)}" stroke="#5fe3f5" stroke-width="3.6" stroke-linecap="round"/>` : ''}</g>`;
+    })
+    .join('');
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" ${FONT}>
+<defs><radialGradient id="g" cx=".74" cy=".5" r=".8"><stop offset="0" stop-color="#0d3a6b"/><stop offset=".55" stop-color="#08183a"/><stop offset="1" stop-color="#040914"/></radialGradient></defs>
+<style>.b{animation:in .5s both}.l{opacity:.35;animation:lit 6s linear infinite}.t{animation:go 9s linear infinite}
+@keyframes in{from{opacity:0;transform:translateY(-26px)}}@keyframes lit{0%,100%{opacity:1}14%,90%{opacity:.35}}@keyframes go{to{stroke-dashoffset:-100}}
+@media (prefers-reduced-motion:reduce){.b,.l,.t{animation:none}}</style>
+<rect width="1200" height="420" rx="18" fill="url(#g)"/>
+${text(64, 122, 25, '#9db8d8', 'Nikhil Pratap Singh, software engineer')}
+${text(61, 206, 68, '#f2f8ff', 'I build software', 'font-weight="800" letter-spacing="-2"')}
+${text(61, 280, 68, '#f2f8ff', 'end to end.', 'font-weight="800" letter-spacing="-2"')}
+${text(64, 336, 24, '#b9cde6', 'Web apps, voice calls, APIs')}
+${text(64, 368, 24, '#b9cde6', 'and the servers they run on.')}
+${[118, 84, 50].map((r) => oval(r, 'fill="#0a1526" stroke="#7f9fc6" stroke-opacity=".6"')).join('')}
+${oval(256, 'class="t" fill="none" stroke="#5fe3f5" stroke-width="2.4" stroke-linecap="round" pathLength="100" stroke-dasharray="9 16"')}
+${blades}
 </svg>`;
 }
 
-function langCard(t) {
-  let x = 24;
-  const barW = 452;
-  const segs = top.map(([, l]) => {
-    const w = Math.max(2, (l.size / langTotal) * barW);
-    const r = `<rect x="${x.toFixed(1)}" y="58" width="${w.toFixed(1)}" height="8" fill="${l.color}"/>`;
-    x += w;
-    return r;
-  }).join('');
-  const legend = top.map(([name, l], n) => {
-    const lx = n % 2 ? 262 : 24;
-    const ly = 92 + Math.floor(n / 2) * 26;
-    return `<circle cx="${lx + 5}" cy="${ly - 4}" r="5" fill="${l.color}"/><text x="${lx + 16}" y="${ly}" fill="${t.text}" font-size="13">${esc(name)}</text><text x="${lx + 214}" y="${ly}" fill="${t.muted}" font-size="13" text-anchor="end">${((l.size / langTotal) * 100).toFixed(1)}%</text>`;
-  }).join('');
-  const h = 92 + Math.ceil(top.length / 2) * 26;
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="500" height="${h}" viewBox="0 0 500 ${h}" ${FONT}>
-<rect x="0.5" y="0.5" width="499" height="${h - 1}" rx="8" fill="${t.bg}" stroke="${t.border}"/>
-<text x="24" y="38" fill="${t.title}" font-size="17" font-weight="600">Most used languages</text>
-<clipPath id="bar"><rect x="24" y="58" width="${barW}" height="8" rx="4"/></clipPath>
-<g clip-path="url(#bar)">${segs}</g>
-${legend}
-</svg>`;
-}
+const card = (body) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 270" ${FONT}><rect x="1" y="1" width="678" height="268" rx="16" fill="#08142b" stroke="#1d3a63" stroke-width="2"/>${body}</svg>`;
+const plate = (x, y, w, h, on) => `<path d="M${x} ${y} l14 -9 h${w} l-14 9z" fill="#d7e8fb"/><path d="M${x + w} ${y} l14 -9 v${h} l-14 9z" fill="#12294b"/><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${on ? '#5fe3f5' : '#1c3d69'}"/>`;
+const PROJECTS = [
+  ['tasks', 'AI task system', ['A task board I also run by voice', 'note, phone call or MCP.'], 'Node.js, PostgreSQL, MCP', plate(520, 84, 48, 44, 1) + plate(584, 84, 48, 44) + plate(520, 148, 48, 44) + plate(584, 148, 48, 44)],
+  ['classpilot', 'Class Pilot', ['Attendance, AI quizzes,', 'assignments and grades.'], '3rd place, IIT Jodhpur, 2026', plate(512, 130, 40, 66) + plate(554, 92, 40, 104) + plate(596, 152, 40, 44, 1)],
+  ['raktdoot', 'RaktDoot', ['Ranks nearby blood banks,', 'then phones opted-in donors.'], 'Top 8 of 600+ teams, 2026', '<path d="M578 66 C604 106 622 128 622 154 A44 44 0 0 1 534 154 C534 128 552 106 578 66Z" fill="#1c3d69" stroke="#d7e8fb" stroke-width="3"/><path d="M506 156 h42 l12 -26 l18 50 l14 -24 h58" fill="none" stroke="#5fe3f5" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>'],
+  ['trustnest', 'TrustNest', ['Safe rentals for students,', 'built in a team of four.'], '4th place, Think2Build 2026', '<path d="M516 130 L578 76 L640 130" fill="none" stroke="#d7e8fb" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><path d="M532 130 L578 90 L624 130 V196 H532Z" fill="#1c3d69"/><rect x="564" y="148" width="28" height="48" fill="#5fe3f5"/>'],
+  ['hunter', 'Hunter Level System', ['A habit tracker with AI quests', 'and ranks.'], 'Next.js, TypeScript, Prisma', [0, 1, 2, 3].map((n) => plate(508 + n * 33, 168 - n * 28, 24, 28 + n * 28, n === 3)).join('')],
+  ['javarest', 'Java REST server', ['HTTP, REST layer and JDBC,', 'with no framework.'], 'Java 21, JDBC, MySQL', [0, 1, 2].map((n) => plate(514, 86 + n * 42, 112, 28, n === 1)).join('')],
+];
+const project = ([, name, lines, foot, art]) =>
+  card(text(34, 68, 34, '#f2f8ff', name, 'font-weight="700"') + lines.map((l, n) => text(34, 116 + n * 34, 25, '#b9cde6', l)).join('') + text(34, 228, 24, '#5fe3f5', foot) + art);
+
+const activity = card(
+  text(34, 60, 28, '#f2f8ff', 'Activity', 'font-weight="700"') +
+    [
+      [fmt(totalContributions), 'contributions'],
+      [fmt(contributionsThisYear), `in ${now.getUTCFullYear()}`],
+      [fmt(user.publicRepos.totalCount + Number(process.env.PRIVATE_REPOS || 0)), 'repositories'],
+      [`${longest} days`, 'longest streak'],
+    ].map(([v, l], n) => text(34 + (n % 2) * 320, 124 + (n >> 1) * 84, 38, '#f2f8ff', v, 'font-weight="700"') + text(34 + (n % 2) * 320, 154 + (n >> 1) * 84, 23, '#9db8d8', l)).join(''),
+);
+
+const SHADES = ['#5fe3f5', '#2f9fe0', '#2b6cc4', '#d7e8fb', '#7f9fc6', '#3c5a80'];
+const shown = top.reduce((sum, [, l]) => sum + l.size, 0) || 1;
+let x = 34;
+const languages = card(
+  text(34, 60, 28, '#f2f8ff', 'Languages in my public code', 'font-weight="700"') +
+    '<clipPath id="c"><rect x="34" y="86" width="612" height="16" rx="8"/></clipPath><g clip-path="url(#c)">' +
+    top.map(([, l], n) => { const w = (l.size / shown) * 612; x += w; return `<rect x="${(x - w).toFixed(1)}" y="86" width="${(w + 0.5).toFixed(1)}" height="16" fill="${SHADES[n]}"/>`; }).join('') +
+    '</g>' +
+    top.map(([name, l], n) => { const [lx, ly] = [34 + (n % 2) * 320, 148 + (n >> 1) * 40]; return `<circle cx="${lx + 8}" cy="${ly - 8}" r="8" fill="${SHADES[n]}"/>` + text(lx + 28, ly, 24, '#d7e8fb', name) + text(lx + 286, ly, 24, '#9db8d8', `${((l.size / langTotal) * 100).toFixed(0)}%`, 'text-anchor="end"'); }).join(''),
+);
 
 mkdirSync(OUT, { recursive: true });
-for (const [name, t] of Object.entries(THEMES)) {
-  writeFileSync(`${OUT}/stats-${name}.svg`, statsCard(t));
-  writeFileSync(`${OUT}/languages-${name}.svg`, langCard(t));
-}
-console.log(`contributions=${totalContributions} commits=${commitsThisYear} current=${current} longest=${longest} langs=${top.map(([n]) => n).join(',')}`);
+const files = { ring: banner(), activity, languages, ...Object.fromEntries(PROJECTS.map((p) => [p[0], project(p)])) };
+for (const [name, svg] of Object.entries(files)) writeFileSync(`${OUT}/${name}.svg`, svg);
+console.log(Object.keys(files).join(', '));
