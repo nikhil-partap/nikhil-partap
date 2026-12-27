@@ -1,4 +1,4 @@
-<a href="https://www.nikhilpratap.com"><img src="Assets/banner.svg" width="100%" alt="Nikhil Pratap Singh. Software built for daily use." /></a>
+<a href="https://www.nikhilpratap.com"><img src="Assets/header.svg" width="100%" alt="Nikhil Pratap Singh. Software built for daily use." /></a>
 
 I'm a software engineer. I build full-stack systems and keep them running: two gyms and a finance business work on my software every day.
 
