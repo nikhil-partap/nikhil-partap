@@ -6,12 +6,12 @@
 
 ### Projects
 
-<a href="https://www.nikhilpratap.com"><img src="https://raw.githubusercontent.com/nikhil-partap/nikhil-partap/stats/tasks.svg" width="340" alt="AI task system: a task board I also run by voice note, phone call or MCP. Node.js, PostgreSQL, MCP." /></a>
-<a href="https://github.com/nikhil-partap/EduHelper"><img src="https://raw.githubusercontent.com/nikhil-partap/nikhil-partap/stats/classpilot.svg" width="340" alt="Class Pilot: attendance, AI quizzes, assignments and grades. 3rd place, IIT Jodhpur, 2026." /></a>
-<a href="https://github.com/nikhil-partap/The_builders_theory"><img src="https://raw.githubusercontent.com/nikhil-partap/nikhil-partap/stats/raktdoot.svg" width="340" alt="RaktDoot: ranks nearby blood banks, then phones opted-in donors. Top 8 of 600+ teams, 2026." /></a>
-<a href="https://github.com/nikhil-partap/Think2Build"><img src="https://raw.githubusercontent.com/nikhil-partap/nikhil-partap/stats/trustnest.svg" width="340" alt="TrustNest: safe rentals for students. 4th place, Think2Build 2026." /></a>
-<a href="https://github.com/nikhil-partap/the_solo_leveling_system"><img src="https://raw.githubusercontent.com/nikhil-partap/nikhil-partap/stats/hunter.svg" width="340" alt="Hunter Level System: a habit tracker with AI quests and ranks. Next.js, TypeScript, Prisma." /></a>
-<a href="https://github.com/nikhil-partap/Java_Project"><img src="https://raw.githubusercontent.com/nikhil-partap/nikhil-partap/stats/javarest.svg" width="340" alt="Java REST server: HTTP, REST layer and JDBC with no framework. Java 21, MySQL." /></a>
+<a href="https://www.nikhilpratap.com"><img src="https://raw.githubusercontent.com/nikhil-partap/nikhil-partap/stats/tasks.svg" width="416" alt="AI task system: a task board I also run by voice note, phone call or MCP. Node.js, PostgreSQL, MCP." /></a>
+<a href="https://github.com/nikhil-partap/EduHelper"><img src="https://raw.githubusercontent.com/nikhil-partap/nikhil-partap/stats/classpilot.svg" width="416" alt="Class Pilot: attendance, AI quizzes, assignments and grades. 3rd place, IIT Jodhpur, 2026." /></a>
+<a href="https://github.com/nikhil-partap/The_builders_theory"><img src="https://raw.githubusercontent.com/nikhil-partap/nikhil-partap/stats/raktdoot.svg" width="416" alt="RaktDoot: ranks nearby blood banks, then phones opted-in donors. Top 8 of 600+ teams, 2026." /></a>
+<a href="https://github.com/nikhil-partap/Think2Build"><img src="https://raw.githubusercontent.com/nikhil-partap/nikhil-partap/stats/trustnest.svg" width="416" alt="TrustNest: safe rentals for students. 4th place, Think2Build 2026." /></a>
+<a href="https://github.com/nikhil-partap/the_solo_leveling_system"><img src="https://raw.githubusercontent.com/nikhil-partap/nikhil-partap/stats/hunter.svg" width="416" alt="Hunter Level System: a habit tracker with AI quests and ranks. Next.js, TypeScript, Prisma." /></a>
+<a href="https://github.com/nikhil-partap/Java_Project"><img src="https://raw.githubusercontent.com/nikhil-partap/nikhil-partap/stats/javarest.svg" width="416" alt="Java REST server: HTTP, REST layer and JDBC with no framework. Java 21, MySQL." /></a>
 
 ### Stack
 
@@ -22,5 +22,7 @@
 
 ### On GitHub
 
-<img src="https://raw.githubusercontent.com/nikhil-partap/nikhil-partap/stats/activity.svg" width="340" alt="Contributions, repositories and longest streak" />
-<img src="https://raw.githubusercontent.com/nikhil-partap/nikhil-partap/stats/languages.svg" width="340" alt="Most used languages in my public code" />
+<p>
+<img src="https://raw.githubusercontent.com/nikhil-partap/nikhil-partap/stats/activity.svg" width="416" alt="Contributions, repositories and longest streak" />
+<img src="https://raw.githubusercontent.com/nikhil-partap/nikhil-partap/stats/languages.svg" width="416" alt="Most used languages in my public code" />
+</p>
