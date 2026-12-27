@@ -1,50 +1,45 @@
-<img align="right" width="30%" src="Assets/Programming.gif">
+<a href="https://www.nikhilpratap.com"><img src="Assets/banner.svg" width="100%" alt="Nikhil Pratap Singh. One engineer. 52 AI agents." /></a>
 
-# Hi 👋, I'm [Nikhil Pratap Singh](https://nikhilsingh-me.vercel.app/)
+I'm a software engineer. I plan the system, run up to 52 AI agents in parallel to build and test it, and review what ships. More than 1,700 agents run so far. Two gyms and a finance business use the results every day.
 
-<h3>Full-stack developer. I build software for businesses that have outgrown spreadsheets.</h3>
+**[Portfolio](https://www.nikhilpratap.com)** &nbsp;·&nbsp; **[LinkedIn](https://www.linkedin.com/in/nikhil-partap/)** &nbsp;·&nbsp; **[Upwork](https://www.upwork.com/freelancers/~01eabcf9d4438d86f0)** &nbsp;·&nbsp; **[Email](mailto:nikhilpartapsingh88@gmail.com)**
 
-- 💼 Freelance full-stack developer: custom dashboards, booking and billing systems, PWAs and AI tools.
-- 🏋️ My gym management system runs every day at two gyms, one with 250+ members.
-- 🏫 B.Tech in Computer Science at [**Chitkara University**](https://chitkara.edu.in/).
-- 🌐 See the work on my [**portfolio**](https://nikhilsingh-me.vercel.app/).
-- 📧 Reach me by [**email**](mailto:nikhilpartapsingh88@gmail.com), on [**LinkedIn**](https://www.linkedin.com/in/nikhil-partap/) or on [**Upwork**](https://www.upwork.com/freelancers/~01eabcf9d4438d86f0).
+## In daily use
 
-<hr>
+| Project | What it does | Built with |
+| :-- | :-- | :-- |
+| **Gym system** | QR check-in, live attendance, dues and WhatsApp renewals for 500+ members at two gyms. Team of two, extended from an open-source app. | React, Supabase, Postgres RLS |
+| **Loan manager** | EMI schedules, partial payments, guarantors and ledgers for a finance business. Team of two. | React, Supabase, PL/pgSQL |
+| **AI task system** | A task board I also run by voice note, by phone call, or from an LLM through my own 17-tool MCP server. | Node.js, PostgreSQL, MCP SDK |
 
-<h2 align="center">📊 GitHub Stats</h2>
+The code for these three is private.
 
-<div align="center">
+## Open code
+
+| Project | What it does | Result |
+| :-- | :-- | :-- |
+| **[Class Pilot](https://github.com/nikhil-partap/EduHelper)** | Attendance, AI quizzes, assignments and grades for classrooms. | 3rd place, Prometeo × E-Conclave 2026, IIT Jodhpur |
+| **[RaktDoot](https://github.com/nikhil-partap/The_builders_theory)** | Ranks nearby blood banks, then a voice agent calls opted-in donors. | Top 8 of 600+ teams, The Builder's Theory 1.0 |
+| **[TrustNest](https://github.com/nikhil-partap/Think2Build)** | Safe rentals for students. [Live](https://think2-build.vercel.app) | 4th place, Think2Build 2026 |
+| **[Hunter Level System](https://github.com/nikhil-partap/the_solo_leveling_system)** | A habit tracker with AI quests, ranks and subscriptions. [Live](https://thelevelingsystem.vercel.app) | |
+| **[Java REST, no framework](https://github.com/nikhil-partap/Java_Project)** | A plain Java 21 HTTP server with a hand-written REST layer and JDBC. | |
+
+## Stack
+
+**AI** multi-agent orchestration, MCP, Gemini, OpenAI, voice agents, LLM evals<br>
+**Languages** TypeScript, JavaScript, Python, Rust, C/C++, Java, Dart<br>
+**Apps** React, Next.js, Flutter, Node.js, Express, FastAPI<br>
+**Data and infra** PostgreSQL, Supabase, MongoDB, Docker, AWS, Azure, nginx, GitHub Actions
+
+## Activity
+
+<p>
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/nikhil-partap/nikhil-partap/stats/stats-dark.svg" />
     <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/nikhil-partap/nikhil-partap/stats/stats-light.svg" />
-    <img width="420" alt="GitHub activity: contributions, commits, pull requests and streaks" src="https://raw.githubusercontent.com/nikhil-partap/nikhil-partap/stats/stats-dark.svg" />
+    <img width="49%" alt="GitHub activity: contributions, commits and streaks" src="https://raw.githubusercontent.com/nikhil-partap/nikhil-partap/stats/stats-dark.svg" />
   </picture>
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/nikhil-partap/nikhil-partap/stats/languages-dark.svg" />
     <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/nikhil-partap/nikhil-partap/stats/languages-light.svg" />
-    <img width="420" alt="Most used languages across my repositories" src="https://raw.githubusercontent.com/nikhil-partap/nikhil-partap/stats/languages-dark.svg" />
+    <img width="49%" alt="Most used languages across my repositories" src="https://raw.githubusercontent.com/nikhil-partap/nikhil-partap/stats/languages-dark.svg" />
   </picture>
-</div>
-
-<h2 align="center">🛠️ Tech Stack</h2>
-
-<div align="center">
-  <a href="https://skillicons.dev">
-    <img src="https://skillicons.dev/icons?i=html,md,css,sass,tailwind,bootstrap,svg,figma,ps" />
-    <br />
-    <img src="https://skillicons.dev/icons?i=javascript,typescript,python,vite,react,nodejs,express,mongodb,prisma" />
-    <br />
-    <img src="https://skillicons.dev/icons?i=postgres,supabase,fastapi,firebase,vercel,aws,git,github,bash,linux" />
-  </a>
-</div>
-
-<hr>
-
-<div align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/nikhil-partap/nikhil-partap/output/github-snake-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/nikhil-partap/nikhil-partap/output/github-snake.svg" />
-    <img width="804" alt="Snake eating my GitHub contribution graph" src="https://raw.githubusercontent.com/nikhil-partap/nikhil-partap/output/github-snake-dark.svg" />
-  </picture>
-</div>
+</p>

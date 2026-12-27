@@ -91,8 +91,8 @@ const langTotal = [...langs.values()].reduce((s, l) => s + l.size, 0) || 1;
 const top = [...langs.entries()].sort((a, b) => b[1].size - a[1].size).slice(0, 8);
 
 const THEMES = {
-  dark: { bg: '#0d1117', border: '#30363d', title: '#e6edf3', text: '#c9d1d9', muted: '#8b949e', accent: '#0d99ff' },
-  light: { bg: '#ffffff', border: '#d0d7de', title: '#1f2328', text: '#1f2328', muted: '#59636e', accent: '#0969da' },
+  dark: { bg: '#08142b', border: '#1d3a63', title: '#e6edf3', text: '#c9d1d9', muted: '#8b949e', accent: '#5fe3f5' },
+  light: { bg: '#ffffff', border: '#d0d7de', title: '#1f2328', text: '#1f2328', muted: '#59636e', accent: '#0e7490' },
 };
 const FONT = `font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif"`;
 const esc = (s) => String(s).replace(/[<>&"]/g, (c) => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;' })[c]);
