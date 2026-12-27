@@ -22,6 +22,7 @@ const { user } = await gql(
   `query($login: String!) {
     user(login: $login) {
       createdAt
+      publicRepos: repositories(ownerAffiliations: OWNER, privacy: PUBLIC) { totalCount }
       repositories(ownerAffiliations: OWNER, isFork: false, first: 100, orderBy: { field: PUSHED_AT, direction: DESC }) {
         totalCount
         nodes {
@@ -103,7 +104,7 @@ function statsCard(t) {
     ['Total contributions', fmt(totalContributions)],
     [`Commits in ${now.getUTCFullYear()}`, fmt(commitsThisYear)],
     [`Contributions in ${now.getUTCFullYear()}`, fmt(contributionsThisYear)],
-    ['Repositories', fmt(user.repositories.totalCount)],
+    ['Repositories', fmt(user.publicRepos.totalCount + Number(process.env.PRIVATE_REPOS || 0))],
     ['Current streak', `${fmt(current)} day${current === 1 ? '' : 's'}`],
     ['Longest streak', `${fmt(longest)} day${longest === 1 ? '' : 's'}`],
     [`Active days in ${now.getUTCFullYear()}`, fmt(activeDays)],

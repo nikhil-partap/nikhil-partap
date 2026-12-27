@@ -27,6 +27,7 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           STATS_OUT: dist
+          PRIVATE_REPOS: 20
 
       - name: Push cards to the stats branch
         uses: crazy-max/ghaction-github-pages@v4
