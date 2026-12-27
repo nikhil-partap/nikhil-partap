@@ -1,45 +1,26 @@
-<a href="https://www.nikhilpratap.com"><img src="Assets/header.svg" width="100%" alt="Nikhil Pratap Singh. Software built for daily use." /></a>
+<a href="https://www.nikhilpratap.com"><img src="https://raw.githubusercontent.com/nikhil-partap/nikhil-partap/stats/ring.svg" width="100%" alt="Nikhil Pratap Singh, software engineer. I build software end to end." /></a>
 
-I'm a software engineer. I build full-stack systems and keep them running: two gyms and a finance business work on my software every day.
+<sub>The ring is my last 52 weeks on GitHub. One blade is one week, and taller means more contributions. It redraws itself every 12 hours.</sub>
 
 **[Portfolio](https://www.nikhilpratap.com)** &nbsp;·&nbsp; **[LinkedIn](https://www.linkedin.com/in/nikhil-partap/)** &nbsp;·&nbsp; **[Email](mailto:nikhilpartapsingh88@gmail.com)**
 
-## In daily use
+### Projects
 
-| Project | What it does | Built with |
-| :-- | :-- | :-- |
-| **Gym system** | QR check-in, live attendance, dues and WhatsApp renewals for 500+ members at two gyms. Team of two, extended from an open-source app. | React, Supabase, Postgres RLS |
-| **Loan manager** | EMI schedules, partial payments, guarantors and ledgers for a finance business. Team of two. | React, Supabase, PL/pgSQL |
-| **AI task system** | A task board I also run by voice note, by phone call, or from an LLM through my own 17-tool MCP server. | Node.js, PostgreSQL, MCP SDK |
+<a href="https://www.nikhilpratap.com"><img src="https://raw.githubusercontent.com/nikhil-partap/nikhil-partap/stats/tasks.svg" width="340" alt="AI task system: a task board I also run by voice note, phone call or MCP. Node.js, PostgreSQL, MCP." /></a>
+<a href="https://github.com/nikhil-partap/EduHelper"><img src="https://raw.githubusercontent.com/nikhil-partap/nikhil-partap/stats/classpilot.svg" width="340" alt="Class Pilot: attendance, AI quizzes, assignments and grades. 3rd place, IIT Jodhpur, 2026." /></a>
+<a href="https://github.com/nikhil-partap/The_builders_theory"><img src="https://raw.githubusercontent.com/nikhil-partap/nikhil-partap/stats/raktdoot.svg" width="340" alt="RaktDoot: ranks nearby blood banks, then phones opted-in donors. Top 8 of 600+ teams, 2026." /></a>
+<a href="https://github.com/nikhil-partap/Think2Build"><img src="https://raw.githubusercontent.com/nikhil-partap/nikhil-partap/stats/trustnest.svg" width="340" alt="TrustNest: safe rentals for students. 4th place, Think2Build 2026." /></a>
+<a href="https://github.com/nikhil-partap/the_solo_leveling_system"><img src="https://raw.githubusercontent.com/nikhil-partap/nikhil-partap/stats/hunter.svg" width="340" alt="Hunter Level System: a habit tracker with AI quests and ranks. Next.js, TypeScript, Prisma." /></a>
+<a href="https://github.com/nikhil-partap/Java_Project"><img src="https://raw.githubusercontent.com/nikhil-partap/nikhil-partap/stats/javarest.svg" width="340" alt="Java REST server: HTTP, REST layer and JDBC with no framework. Java 21, MySQL." /></a>
 
-The code for these three is private.
+### Stack
 
-## Open code
+**Languages** &nbsp; TypeScript, JavaScript, Python, Rust, C/C++, Java, Dart<br>
+**Apps** &nbsp; React, Next.js, Flutter, Node.js, Express, FastAPI<br>
+**Data and servers** &nbsp; PostgreSQL, Supabase, MongoDB, Docker, AWS, Azure, nginx<br>
+**AI** &nbsp; MCP servers, Gemini, OpenAI, voice calling, LLM evals
 
-| Project | What it does | Result |
-| :-- | :-- | :-- |
-| **[Class Pilot](https://github.com/nikhil-partap/EduHelper)** | Attendance, AI quizzes, assignments and grades for classrooms. | 3rd place, Prometeo × E-Conclave 2026, IIT Jodhpur |
-| **[RaktDoot](https://github.com/nikhil-partap/The_builders_theory)** | Ranks nearby blood banks, then a voice agent calls opted-in donors. | Top 8 of 600+ teams, The Builder's Theory 1.0 |
-| **[TrustNest](https://github.com/nikhil-partap/Think2Build)** | Safe rentals for students. [Live](https://think2-build.vercel.app) | 4th place, Think2Build 2026 |
-| **[Hunter Level System](https://github.com/nikhil-partap/the_solo_leveling_system)** | A habit tracker with AI quests, ranks and subscriptions. [Live](https://thelevelingsystem.vercel.app) | |
-| **[Java REST, no framework](https://github.com/nikhil-partap/Java_Project)** | A plain Java 21 HTTP server with a hand-written REST layer and JDBC. | |
+### On GitHub
 
-## Stack
-
-**AI** MCP servers, Gemini, OpenAI, voice calling, LLM evals<br>
-**Languages** TypeScript, JavaScript, Python, Rust, C/C++, Java, Dart<br>
-**Apps** React, Next.js, Flutter, Node.js, Express, FastAPI<br>
-**Data and infra** PostgreSQL, Supabase, MongoDB, Docker, AWS, Azure, nginx, GitHub Actions
-
-## Activity
-
-<p>
-  <picture>
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/nikhil-partap/nikhil-partap/stats/stats-light.svg" />
-    <img width="49%" alt="GitHub activity: contributions, commits and streaks" src="https://raw.githubusercontent.com/nikhil-partap/nikhil-partap/stats/stats-dark.svg" />
-  </picture>
-  <picture>
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/nikhil-partap/nikhil-partap/stats/languages-light.svg" />
-    <img width="49%" alt="Most used languages across my repositories" src="https://raw.githubusercontent.com/nikhil-partap/nikhil-partap/stats/languages-dark.svg" />
-  </picture>
-</p>
+<img src="https://raw.githubusercontent.com/nikhil-partap/nikhil-partap/stats/activity.svg" width="340" alt="Contributions, repositories and longest streak" />
+<img src="https://raw.githubusercontent.com/nikhil-partap/nikhil-partap/stats/languages.svg" width="340" alt="Most used languages in my public code" />
