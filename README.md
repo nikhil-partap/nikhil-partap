@@ -1,8 +1,8 @@
-<a href="https://www.nikhilpratap.com"><img src="Assets/banner.svg" width="100%" alt="Nikhil Pratap Singh. One engineer. 52 AI agents." /></a>
+<a href="https://www.nikhilpratap.com"><img src="Assets/banner.svg" width="100%" alt="Nikhil Pratap Singh. Software built for daily use." /></a>
 
-I'm a software engineer. I plan the system, run up to 52 AI agents in parallel to build and test it, and review what ships. More than 1,700 agents run so far. Two gyms and a finance business use the results every day.
+I'm a software engineer. I build full-stack systems and keep them running: two gyms and a finance business work on my software every day.
 
-**[Portfolio](https://www.nikhilpratap.com)** &nbsp;·&nbsp; **[LinkedIn](https://www.linkedin.com/in/nikhil-partap/)** &nbsp;·&nbsp; **[Upwork](https://www.upwork.com/freelancers/~01eabcf9d4438d86f0)** &nbsp;·&nbsp; **[Email](mailto:nikhilpartapsingh88@gmail.com)**
+**[Portfolio](https://www.nikhilpratap.com)** &nbsp;·&nbsp; **[LinkedIn](https://www.linkedin.com/in/nikhil-partap/)** &nbsp;·&nbsp; **[Email](mailto:nikhilpartapsingh88@gmail.com)**
 
 ## In daily use
 
@@ -26,7 +26,7 @@ The code for these three is private.
 
 ## Stack
 
-**AI** multi-agent orchestration, MCP, Gemini, OpenAI, voice agents, LLM evals<br>
+**AI** MCP servers, Gemini, OpenAI, voice calling, LLM evals<br>
 **Languages** TypeScript, JavaScript, Python, Rust, C/C++, Java, Dart<br>
 **Apps** React, Next.js, Flutter, Node.js, Express, FastAPI<br>
 **Data and infra** PostgreSQL, Supabase, MongoDB, Docker, AWS, Azure, nginx, GitHub Actions
